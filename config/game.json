@@ -1,0 +1,19 @@
+{
+  "port": 4173,
+  "roundSeconds": 18,
+  "revealSeconds": 14,
+  "queueLimit": 150,
+  "normalPerPriority": 2,
+  "commentKeywords": [
+    "vẽ",
+    "ve",
+    "draw",
+    "me"
+  ],
+  "likeJoinThreshold": 0,
+  "heartGoal": 1000,
+  "giftPriorityDiamonds": 1,
+  "giftRoyalDiamonds": 1,
+  "greetJoins": true,
+  "shareBoost": true
+}

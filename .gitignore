@@ -1,0 +1,14 @@
+node_modules/
+.env
+output/
+unity/Library/
+unity/Logs/
+unity/Temp/
+unity/Obj/
+unity/Builds/
+unity/UserSettings/
+voice/cache/
+voice/.venv/
+legacy-v1/
+unity/
+*.log

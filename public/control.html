@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Góc Vẽ Avatar · Studio điều khiển</title>
+<link rel="stylesheet" href="control.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">✦</span><div><strong>VẼ CHÂN DUNG ONLINE</strong><small>Studio điều khiển LIVE</small></div></div>
+  <div class="top-actions">
+    <span id="server-state" class="chip">Đang kết nối máy chủ…</span>
+    <a class="btn ghost" href="/?preview=1" target="_blank" rel="noopener">Xem thử độc lập</a>
+    <a class="btn gold" href="/?capture=1" target="_blank" rel="noopener">Mở màn hình phát ↗</a>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="cards">
+
+
+    <section class="card span-2">
+      <h2><span class="dot" id="conn-dot"></span>Kết nối TikTok LIVE</h2>
+      <form id="connect-form">
+        <label for="username">Username phòng đang LIVE</label>
+        <div class="input-row"><input id="username" placeholder="@username" autocomplete="off" required><button id="connect" class="btn gold" type="submit">Kết nối</button></div>
+      </form>
+      <div class="status-box"><strong id="connection-status">Chưa kết nối</strong><small id="connection-message"></small></div>
+      <div class="row"><button id="disconnect" class="btn ghost">Ngắt kết nối</button><button id="demo" class="btn ghost">Phiên demo mới</button></div>
+      <small class="muted">Nhãn LIVE chỉ hiện khi kết nối thành công. Đổi chế độ sẽ bắt đầu hàng chờ mới.</small>
+    </section>
+
+
+
+    <section class="card span-2">
+      <div class="card-head"><h2>Luật chơi</h2><span id="rules-state" class="muted">Áp dụng ngay, không cần khởi động lại</span></div>
+      <form id="rules-form">
+        <h3 class="group">✎ Vào hàng vẽ</h3>
+        <div class="rules-grid">
+          <label class="wide">Từ khóa bình luận <small>(cách nhau bằng dấu phẩy)</small><input name="commentKeywords" placeholder="vẽ, ve, draw"></label>
+          <label>Giới hạn hàng chờ<input name="queueLimit" type="number" min="5"></label>
+          <label>Lượt thường xen 1 ưu tiên<input name="normalPerPriority" type="number" min="0"></label>
+          <label>Thời gian một lượt (giây)<input name="roundSeconds" type="number" min="10"></label>
+          <label>Hoàn tất tranh ở giây<input name="revealSeconds" type="number" min="6"></label>
+        </div>
+        <h3 class="group">🎁 Quà tặng</h3>
+        <div class="gift-info"><span class="gift-crown">👑</span><div><b>Tặng bất kỳ quà nào (từ 1 xu)</b><small>Được vẽ ưu tiên · khung vàng hoàng gia lung linh · vương miện trên tranh · lên bảng TOP QUÀ</small></div></div>
+        <h3 class="group">💬 Tương tác</h3>
+        <div class="toggles">
+          <label class="switch-row"><span><b>Chào người vào phòng</b><small>Cô họa sĩ đọc tên, tối đa 1 người mỗi 8 giây</small></span><input type="checkbox" name="greetJoins" class="switch"></label>
+          <label class="switch-row"><span><b>Share được lên 1 bậc hàng chờ</b><small>Mỗi người tối đa 1 lần mỗi phút</small></span><input type="checkbox" name="shareBoost" class="switch"></label>
+          <div class="switch-row info"><span><b>Follow nhận huy hiệu FAN</b><small>Luôn bật · tranh có tim “FAN” ở góc khung</small></span><span class="pill">bật</span></div>
+          <label>Mục tiêu tim cả phòng<input name="heartGoal" type="number" min="10"></label>
+        </div>
+        <h3 class="group">🎙 Giọng nói</h3>
+        <div class="voice-row"><label for="voice-select">Giọng cô họa sĩ <small id="voice-status">(đang kiểm tra…)</small></label><div class="input-row"><select id="voice-select"></select><button type="button" id="voice-test" class="btn ghost">▶ Nghe thử</button></div></div>
+        <div class="row end"><button type="button" id="rules-reset" class="btn ghost">Hoàn tác</button><button type="submit" class="btn gold">Lưu luật chơi</button></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Thử sự kiện <span id="demo-only" class="pill">chỉ ở demo</span></h2>
+      <label for="guest">Tên khách thử</label>
+      <input id="guest" value="Khách thử game" maxlength="40">
+      <label for="avatar">Ảnh avatar thử (PNG/JPEG/WebP)</label>
+      <input id="avatar" type="file" accept="image/png,image/jpeg,image/webp">
+      <div class="event-label">Người xem</div>
+      <div class="event-buttons">
+        <button data-event="comment" class="btn ghost">✎ Bình luận “vẽ”</button>
+        <button data-event="join" class="btn ghost">👋 Vào phòng</button>
+        <button data-event="follow" class="btn ghost">➕ Follow</button>
+        <button data-event="share" class="btn ghost">↗ Share</button>
+        <button data-event="like" class="btn ghost">♥ Thả tim</button>
+      </div>
+      <div class="event-label">Quà tặng</div>
+      <div class="event-buttons">
+        <button data-gift="flower" class="btn royal">🎁 Tặng quà · 1 xu</button>
+      </div>
+      <small class="muted">Vào phòng và share giới hạn theo từng tên; đổi tên khách để thử lại ngay.</small>
+    </section>
+
+    <section class="card">
+      <h2>Thiết lập OBS / LIVE Studio</h2>
+      <ol class="steps"><li>Canvas và đầu ra <b>1080 × 1920</b>, 30 hoặc 60 FPS.</li><li>Thêm nguồn <b>Browser</b> 1080 × 1920, dán URL dưới.</li><li>Trang này không xuất hiện trên khung phát.</li></ol>
+      <div class="input-row"><input id="capture-url" readonly aria-label="URL nguồn Browser"><button id="copy" class="btn gold">Sao chép</button></div>
+      <a href="/?capture=1&safe=1" target="_blank" class="link">Xem vùng chat và nút TikTok ↗</a>
+    </section>
+  </div>
+
+  <aside class="preview-col">
+    <div class="preview-shell"><iframe id="preview" src="/?capture=1&monitor=1" title="Màn hình phát 9:16" allow="autoplay"></iframe></div>
+    <div class="preview-label"><span>● PREVIEW 9:16</span><span>Đồng bộ trực tiếp · có âm thanh</span></div>
+  </aside>
+</main>
+<div id="notice" role="status"></div>
+<script src="control.js"></script>
+</body>
+</html>
